@@ -1,0 +1,26 @@
+[package]
+name = "n4-ioworker"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "New4 persistent Wayland I/O worker (KWin): capture, pointer, move, click over JSON lines."
+
+[[bin]]
+name = "n4-ioworker"
+path = "src/main.rs"
+
+[dependencies]
+zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"] }
+serde_json = "1"
+png = "0.18"
+flate2 = "1"
+rayon = "1.11"
+jpeg-encoder = { version = "0.7", features = ["simd"] }
+libc = "0.2"
+serde = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+panic = "unwind"
